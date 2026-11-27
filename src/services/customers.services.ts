@@ -1,16 +1,12 @@
-import { customers } from "@use-stall/core";
-import type { CoreConfig, UnifiedCustomerType } from "@use-stall/types";
+import { customers } from "@use-stall/host";
+import type { UnifiedCustomerType } from "@use-stall/types";
 import { get_error_message } from "@/utils";
 
 export const create_customer_service = async (
   data: UnifiedCustomerType,
-  stall: CoreConfig,
 ): Promise<UnifiedCustomerType> => {
   try {
-    const res = await customers.create({
-      sdk: stall,
-      data: data,
-    });
+    const res = await customers.create(data);
 
     return res as UnifiedCustomerType;
   } catch (error: unknown) {
@@ -22,14 +18,9 @@ export const create_customer_service = async (
 
 export const update_customer_service = async (
   data: UnifiedCustomerType,
-  stall: CoreConfig,
 ): Promise<UnifiedCustomerType> => {
   try {
-    const res = await customers.update({
-      sdk: stall,
-      data: data,
-      id: data.id,
-    });
+    const res = await customers.update(data.id, data);
 
     return res as UnifiedCustomerType;
   } catch (error: unknown) {
@@ -39,17 +30,9 @@ export const update_customer_service = async (
   }
 };
 
-export const delete_customer_service = async (
-  stall: CoreConfig,
-  id: string,
-): Promise<void> => {
+export const delete_customer_service = async (id: string): Promise<void> => {
   try {
-    const res = await customers.delete({
-      sdk: stall,
-      id: id,
-    });
-
-    return;
+    await customers.delete(id);
   } catch (error: unknown) {
     const message = get_error_message(error);
     console.log(message);

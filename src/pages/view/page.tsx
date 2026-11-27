@@ -1,7 +1,6 @@
-import type { RuntimeProps } from "@use-stall/types";
-import { useLiveQuery } from "dexie-react-hooks";
-import { local_db } from "@use-stall/core";
+import type { UnifiedCustomerType } from "@use-stall/types";
 import { Loader } from "@use-stall/ui";
+import { db, useLiveQuery } from "@use-stall/host";
 import React from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { delete_customer_service } from "@/services/customers.services";
@@ -14,21 +13,21 @@ import { ContactDetails } from "./contact-details";
 import { AddressCard } from "./address-card";
 import { DangerZone } from "./danger-zone";
 
-const ViewCustomer = ({ stall }: RuntimeProps) => {
+const ViewCustomer = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const customer_id = searchParams.get("id") ?? "unknown";
   const [loading, setLoading] = React.useState<boolean>(false);
 
   const customer = useLiveQuery(
-    () => local_db.customers.get(customer_id as never),
+    () => db.customers.get(customer_id),
     [customer_id],
-  );
+  ) as UnifiedCustomerType | undefined;
 
   const handleDelete = async () => {
     if (!customer) return;
     setLoading(true);
-    toast.promise(delete_customer_service(stall, customer.id), {
+    toast.promise(delete_customer_service(customer.id), {
       loading: "Loading ...",
       success: () => {
         navigate(-1);

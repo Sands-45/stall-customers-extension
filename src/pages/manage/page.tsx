@@ -1,7 +1,7 @@
-import type { RuntimeProps, UnifiedCustomerType } from "@use-stall/types";
+import type { UnifiedCustomerType } from "@use-stall/types";
 import React from "react";
 import { UnifiedCustomerAddressModel } from "@/models/customers";
-import { local_db } from "@use-stall/core";
+import { db } from "@use-stall/host";
 import { toast } from "sonner";
 import {
   create_customer_service,
@@ -13,7 +13,7 @@ import { Header } from "./header";
 import { BasicDetails } from "./basic-details";
 import { AddressFields } from "./address-fields";
 
-const ManageCustomer = ({ stall }: RuntimeProps) => {
+const ManageCustomer = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const customer = location.state as UnifiedCustomerType;
@@ -48,7 +48,7 @@ const ManageCustomer = ({ stall }: RuntimeProps) => {
 
     // Check if the email exists
     if (formdata.email && !formdata.id) {
-      const query = await local_db.customers
+      const query = await db.customers
         .where("email")
         .equals(formdata.email)
         .first();
@@ -66,9 +66,7 @@ const ManageCustomer = ({ stall }: RuntimeProps) => {
       ? create_customer_service
       : update_customer_service;
 
-    const normalizedFormData = normalizeCustomerPhoneFields(formdata);
-
-    toast.promise(mutate(normalizedFormData, stall), {
+    toast.promise(mutate(normalizeCustomerPhoneFields(formdata)), {
       loading: "Saving changes...",
       success: (data) => {
         setLoading(false);
