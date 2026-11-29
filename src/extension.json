@@ -1,18 +1,23 @@
 {
-  "$schema": "https://extensions.stallpos.com/schema/v2/schema.json",
   "id": "customers",
   "name": "Customers",
   "description": "Extension for managing customers",
-  "keywords": ["customers", "clients", "users"],
+  "keywords": [
+    "customers",
+    "clients",
+    "users"
+  ],
   "icon": "/assets/customers.svg",
-  "version": "0.0.6",
-  "authors": ["Stall"],
-  "repo": "https://github.com/stall/customers",
-  "homepage": "https://github.com/stallpos/customers",
+  "version": "0.0.7",
+  "authors": [
+    "Stall"
+  ],
   "entrypoint": {
     "id": "customers",
     "type": "lookup"
   },
-  "scopes": ["customers:write"],
-  "offline_ready": true
+  "scopes": [
+    "customers:write"
+  ],
+  "widgets": []
 }

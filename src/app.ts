@@ -6,19 +6,16 @@ const app: StallExtension = {
     {
       index: false,
       id: "view-customer",
-      title: "View Customer",
-      description: "View Customer Details",
       ui: "view_customer",
     },
     {
       index: false,
       id: "new-customer",
-      title: "Manage Customer",
-      description: "Create a new customer",
       ui: "manage_customer",
     },
   ],
   lookup: LOOK_UP,
+  handlers: {},
 };
 
 export default app;
