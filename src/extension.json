@@ -8,7 +8,8 @@
     "users"
   ],
   "icon": "/assets/customers.svg",
-  "version": "0.0.8",
+  "color": "#8FAF9D",
+  "version": "0.0.9",
   "authors": [
     "Stall"
   ],
