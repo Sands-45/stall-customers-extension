@@ -1,6 +1,8 @@
-import { customers } from "@use-stall/host";
+import { host } from "@use-stall/extensions/host";
 import type { UnifiedCustomerType } from "@use-stall/types";
 import { get_error_message } from "@/utils";
+
+const { customers } = host;
 
 export const create_customer_service = async (
   data: UnifiedCustomerType,

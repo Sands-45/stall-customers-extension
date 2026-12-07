@@ -1,7 +1,7 @@
 import type { UnifiedCustomerType } from "@use-stall/types";
 import React from "react";
 import { UnifiedCustomerAddressModel } from "@/models/customers";
-import { db } from "@use-stall/host";
+import { host } from "@use-stall/extensions/host";
 import { toast } from "sonner";
 import {
   create_customer_service,
@@ -12,6 +12,8 @@ import { getInitialFormData, normalizeCustomerPhoneFields } from "./utils";
 import { Header } from "./header";
 import { BasicDetails } from "./basic-details";
 import { AddressFields } from "./address-fields";
+
+const { db } = host;
 
 const ManageCustomer = () => {
   const navigate = useNavigate();

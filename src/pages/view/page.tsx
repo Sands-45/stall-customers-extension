@@ -1,6 +1,6 @@
 import type { UnifiedCustomerType } from "@use-stall/types";
 import { Loader } from "@use-stall/ui";
-import { db, useLiveQuery } from "@use-stall/host";
+import { host } from "@use-stall/extensions/host";
 import React from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { delete_customer_service } from "@/services/customers.services";
@@ -12,6 +12,8 @@ import { ProfileCard } from "./profile-card";
 import { ContactDetails } from "./contact-details";
 import { AddressCard } from "./address-card";
 import { DangerZone } from "./danger-zone";
+
+const { db, useLiveQuery } = host;
 
 const ViewCustomer = () => {
   const navigate = useNavigate();
